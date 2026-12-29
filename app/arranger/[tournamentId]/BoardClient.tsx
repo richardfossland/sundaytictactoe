@@ -22,7 +22,7 @@ import { tekst as storskjermTekst } from "@/lib/client/storskjerm/tekst";
 import "@/lib/client/storskjerm/storskjerm.css";
 
 export function BoardClient({ tournamentId }: { tournamentId: string }) {
-  const { state, error, failures, refresh } = useBoardState(tournamentId);
+  const { state, error, failures, refresh } = useBoardState(tournamentId, true);
   // The host board runs on a projector/TV: never let it dim or sleep.
   useWakeLock();
   // `?visning=tavle`: ren tavle for projektor/TV/cast — ingen vertskontroller.

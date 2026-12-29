@@ -363,12 +363,20 @@ export const GameView = memo(function GameView({
   // within a bounded time, not only at the next visibilitychange→visible
   // refresh — still gated on tabActive, per R5, since a passive tab must never
   // poll at all (it isn't the live board for this player).
+  //
+  // While the game channel is SUBSCRIBED the moves arrive by broadcast, so the
+  // poll relaxes to 6 s (each one is 3–5 queries, times the whole class). Any
+  // channel trouble brings the 3 s cadence straight back — and so does a failed
+  // fetch: the channel can be up while the API is not, and the "reconnecting"
+  // badge must clear within seconds of the server coming back.
+  const [subscribed, setSubscribed] = useState(false);
+  const relaxed = subscribed && syncFailures === 0;
   const hidden = useTabHidden();
   useEffect(() => {
     if (status !== "live" || !tabActive) return; // passive tab: don't poll
-    const id = setInterval(safeLoad, hidden ? 20000 : 3000);
+    const id = setInterval(safeLoad, hidden ? 20000 : relaxed ? 6000 : 3000);
     return () => clearInterval(id);
-  }, [status, safeLoad, tabActive, hidden]);
+  }, [status, safeLoad, tabActive, hidden, relaxed]);
 
   // Pending watchdog: an absolute ceiling so the optimistic-move lock can NEVER
   // freeze the board permanently.
@@ -558,6 +566,7 @@ export const GameView = memo(function GameView({
       // channelRegistry recreates the channel itself in the background (R11),
       // but that takes a moment — this immediate fetch catches whatever the
       // drop swallowed instead of waiting for it.
+      setSubscribed(s === "SUBSCRIBED");
       if (s === "CHANNEL_ERROR" || s === "TIMED_OUT" || s === "CLOSED") {
         report("channel_error", { status: s, gameId });
         safeLoad();
