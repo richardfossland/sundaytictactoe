@@ -365,15 +365,18 @@ export const GameView = memo(function GameView({
   // poll at all (it isn't the live board for this player).
   //
   // While the game channel is SUBSCRIBED the moves arrive by broadcast, so the
-  // poll relaxes to 8 s (each one is 3–5 queries, times the whole class). Any
-  // channel trouble brings the 3 s cadence straight back.
+  // poll relaxes to 6 s (each one is 3–5 queries, times the whole class). Any
+  // channel trouble brings the 3 s cadence straight back — and so does a failed
+  // fetch: the channel can be up while the API is not, and the "reconnecting"
+  // badge must clear within seconds of the server coming back.
   const [subscribed, setSubscribed] = useState(false);
+  const relaxed = subscribed && syncFailures === 0;
   const hidden = useTabHidden();
   useEffect(() => {
     if (status !== "live" || !tabActive) return; // passive tab: don't poll
-    const id = setInterval(safeLoad, hidden ? 20000 : subscribed ? 8000 : 3000);
+    const id = setInterval(safeLoad, hidden ? 20000 : relaxed ? 6000 : 3000);
     return () => clearInterval(id);
-  }, [status, safeLoad, tabActive, hidden, subscribed]);
+  }, [status, safeLoad, tabActive, hidden, relaxed]);
 
   // Pending watchdog: an absolute ceiling so the optimistic-move lock can NEVER
   // freeze the board permanently.

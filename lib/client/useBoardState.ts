@@ -122,16 +122,19 @@ export function useBoardState(tournamentId: string | null, host = false) {
   // on the tab actually being reopened — this bounds the staleness even if it
   // never is (a projector tab left on another workspace, say).
   const hidden = useTabHidden();
+  const failing = failures > 0;
   useEffect(() => {
     if (!tournamentId) return;
+    // A failed fetch also ends the slow cadence: the channel can be up while
+    // the API is not, and recovery must not wait 15 s.
     const ms = hidden
       ? POLL_HIDDEN_MS
-      : subscribed && !host
+      : subscribed && !failing && !host
         ? POLL_SUBSCRIBED_MS
         : POLL_MS;
     const id = setInterval(refresh, ms);
     return () => clearInterval(id);
-  }, [tournamentId, refresh, hidden, subscribed, host]);
+  }, [tournamentId, refresh, hidden, subscribed, failing, host]);
 
   return { state, error, errorStatus, errorCode, failures, refresh };
 }
