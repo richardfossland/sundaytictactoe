@@ -82,16 +82,6 @@ export default function Landing() {
           </p>
         </div>
 
-        {/* Discreet entry to the OPTIONAL Sunday Account host dashboard.
-            Anonymous arrangører use "Jeg arrangerer" above and never need to
-            sign in. */}
-        <Link
-          href="/host"
-          className="faint reveal"
-          style={r(8, { fontSize: 12, textDecoration: "none", marginTop: 6 })}
-        >
-          {no.hostAuth.landingLink}
-        </Link>
       </div>
     </main>
   );

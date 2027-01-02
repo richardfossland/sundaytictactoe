@@ -46,7 +46,7 @@ npm run build      # next build
 - `lib/tournament/` — `pair` (Swiss), `score` (Buchholz/standings), `bracket`
 - `lib/server/` — `store` (DB), `league` / `playoff` (engines), `auth`,
   `broadcast`, `gameEvents`, `http`
-- `app/host/` — teacher: wizard, lobby, league board, bracket, podium, live grid
+- `app/arranger/` — teacher: wizard, lobby, league board, bracket, podium, live grid
 - `app/play/` — student: join/resume, waiting room, playable board
 - `app/solo/` — practice vs the computer; `app/versus/` — casual 1v1
 - `supabase/migrations/` — `0000_schema_init` (creates the `tictactoe` schema),

@@ -5,7 +5,7 @@ import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incre
 //
 // WHY NOT THE DEFAULT: `defineCloudflareConfig()` with no options leaves
 // `incrementalCache: "dummy"`, which means the prerendered pages Next produces
-// at build time (`/`, `/play`, `/solo`, `/versus`, `/arranger`, `/host/login`,
+// at build time (`/`, `/play`, `/solo`, `/versus`, `/arranger`,
 // `/_not-found`) are never actually served from the cache — the Worker re-runs
 // a full React SSR render on EVERY request for pages whose HTML is already
 // sitting on disk. The build writes `.open-next/cache/*`, but nothing uploads

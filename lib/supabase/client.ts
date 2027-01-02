@@ -36,17 +36,11 @@ function makeClient() {
         // take down every channel rather than just the heartbeat.
         worker: typeof Worker !== "undefined",
       },
-      // SESSION-LESS: this is the DATA project's anon client (Realtime only). The
-      // Sunday Account host login lives on a SEPARATE issuer project
-      // (lib/supabase/auth-browser.ts). If this client persisted a session it
-      // would write its own sb-* cookie and clobber the host's auth cookie — so
-      // disable persistence entirely. Anonymous play never needs a session here.
+      // SESSION-LESS: this anon client is used for Realtime only. The app has no
+      // sign-in, so there is no session to persist.
       auth: { persistSession: false, autoRefreshToken: false },
       // @supabase/ssr memoises ONE browser client per module in a browser unless
-      // told otherwise — so without this, whichever of the two clients was built
-      // first would be handed to the other, and the auth client would end up
-      // pointing at the data project (or at this session-less config). Opt out
-      // here; `client` below is our own memo.
+      // told otherwise; opt out, `client` below is our own memo.
       isSingleton: false,
     },
   );

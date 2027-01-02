@@ -40,7 +40,7 @@ export function LobbyView({
   const [error, setError] = useState<string | null>(null);
 
   // The host code is never shown by default (UX-2) — the board is a classroom
-  // projector, and this code opens /arranger and /host with full control. A
+  // projector, and this code opens /arranger with full control. A
   // ghost button reveals it on demand, in a tap-to-hide chip that also times
   // itself out so a teacher who forgets doesn't leave it up all lesson.
   const [hostCodeRevealed, setHostCodeRevealed] = useState(false);

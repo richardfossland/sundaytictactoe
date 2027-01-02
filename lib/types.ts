@@ -45,8 +45,8 @@ export interface TournamentConfig {
   /** Teacher's private note to self (class, lesson, whatever). ≤280 chars.
    * NEVER shown to students — lib/dto.ts's toBoardTournament strips it before
    * the public board DTO is built, since that endpoint is unauthenticated and
-   * polled by every player. Host-only surfaces (HostDashboard, the host board
-   * header, the finished screen's print header) read it straight off
+   * polled by every player. Host-only surfaces (the host board header, the
+   * finished screen's print header) read it straight off
    * `tournament.config.notes` instead. */
   notes?: string;
 }
@@ -55,6 +55,7 @@ export interface Tournament {
   id: string;
   join_pin: string;
   host_code: string;
+  /** Legacy owner column from the removed account login; never written now. */
   host_user_id: string | null;
   title: string | null;
   status: TournamentStatus;

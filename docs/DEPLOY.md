@@ -102,10 +102,8 @@ edge-level drops a Worker cron can't see itself failing. Targets/budgets live
 in `.github/uptime-targets.json`; run it locally with `npm run probe`. A
 breach files/updates a GitHub issue labelled `uptime`; recovery closes it.
 
-## Optional: teacher accounts via suite auth
+## No accounts
 
-`tournaments.host_user_id` is a ready seam for a real Supabase-Auth teacher
-account (so a teacher can reopen a tournament later without the host code). It
-is intentionally **not** wired to the church-based suite SSO — schoolteachers
-are not church members. Wire it to this project's own Supabase Auth if
-desired.
+The app has no sign-in. A teacher reopens a tournament with the host code;
+students use the PIN and their resume code. The `tournaments.host_user_id`
+column is left in the schema but is never written.
