@@ -99,7 +99,7 @@ a test:
    lifetime rules — a deferred task that workerd would drop keeps running there.
 2. **`staticAssetsIncrementalCache` + `enableCacheInterception`**
    (`open-next.config.ts`). The prerendered shells (`/`, `/play`, `/solo`,
-   `/versus`, `/arranger`, `/host/login`) are meant to be answered from the
+   `/versus`, `/arranger`) are meant to be answered from the
    assets bundle *before* the Next server boots. `next start` serves them from
    `.next` by a completely different path, so a cache key that stopped
    matching — or an interception that started serving the wrong HTML — would be
